@@ -272,7 +272,7 @@ body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}.sheetbg{over
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,where,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const VER='14';
+const VER='15';
 const fb=initializeApp({apiKey:"AIzaSyCvsRkHuwfPiveZPJhQfFqlGarhPBuCV6U",authDomain:"squadfit-be33e.firebaseapp.com",projectId:"squadfit-be33e",storageBucket:"squadfit-be33e.firebasestorage.app",messagingSenderId:"426384775879",appId:"1:426384775879:web:f957111a648a51f8b9bce2"});
 const auth=getAuth(fb),db=getFirestore(fb);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -328,7 +328,7 @@ function render0(){
 const nomeP=()=>S.me.nome||nomeCurto((S.user.displayName||S.user.email.split('@')[0]));
 const avSrc=m=>m&&m.foto?m.foto:'av-'+((elOf(m&&m.av)||EL[0]).k)+'.jpg';
 const avH=(m,z=38)=>`<span class="avt" style="--ec:${(elOf(m&&m.av)||EL[0]).c};width:${z}px;height:${z}px"><b class="avi" style="font-size:${Math.round(z*.38)}px">${esc(ini((m&&m.nome)||'?'))}</b><img src="${esc(avSrc(m))}" alt="" onerror="this.remove()"></span>`;
-const sqLink=()=>location.origin+location.pathname.replace(/index\.html$/,'')+'?s='+(S.sq.slug||S.sid);
+const sqLink=()=>{const p=location.pathname.replace(/index\.html$/,''),b=location.origin+p;return S.sq.slug&&p==='/'?b+S.sq.slug:b+'?s='+(S.sq.slug||S.sid)};
 const temTr=d=>!!d&&Object.values(d).some(x=>(x.ex||[]).length);
 function vHome(){const first=(S.me.nome||'').split(' ')[0],adm=S.sq.adm===S.user.uid,A=S.dm||[];
  let h=`<p class="k">Olá${first?', '+esc(first):''}</p><h1>${esc(S.sq.nome||'Seu squad')}</h1>`;
