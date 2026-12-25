@@ -196,7 +196,7 @@ body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}.sheetbg{over
 .pack .pt{background:linear-gradient(160deg,#4B2BB0,#2F7BFF)!important}
 .pack .tt b{color:#FFF1C2;text-shadow:0 2px 0 #1B0E50,0 0 16px #FFD34D88}
 .pack .bt span:first-child{background:linear-gradient(90deg,#FFE9A0,#FFD34D);color:#1B0E50}
-.avs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.av2{aspect-ratio:1;border-radius:50%;border:2px solid var(--ln);background:var(--card);cursor:pointer;padding:0;overflow:hidden}.av2 img,.avt img{width:100%;height:100%;object-fit:cover;display:block}.av2.on{border-color:var(--ec);box-shadow:0 0 0 3px color-mix(in srgb,var(--ec) 35%,transparent)}
+.avsec{border-top:1px solid var(--ln)}.avh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 2px;cursor:pointer;font-size:15px}.avh .cv{display:flex;transition:transform .2s}.avsec.op .avh .cv{transform:rotate(180deg)}.avsec .avs{padding:2px 0 12px}.avs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.av2{aspect-ratio:1;border-radius:50%;border:2px solid var(--ln);background:var(--card);cursor:pointer;padding:0;overflow:hidden}.av2 img,.avt img{width:100%;height:100%;object-fit:cover;display:block}.av2.on{border-color:var(--ec);box-shadow:0 0 0 3px color-mix(in srgb,var(--ec) 35%,transparent)}
 .avt{width:38px;height:38px;border-radius:50%;background:#1D1633;border:2px solid var(--ec);overflow:hidden;flex:none}
 .pack{width:min(58vw,240px);aspect-ratio:520/942}
 .pack .pb,.pack .pt,.pk3 .ly{clip-path:none;border-radius:0;box-shadow:none;background:url(pacote.webp) center/100% 100% no-repeat!important;padding:0}
@@ -273,7 +273,7 @@ body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}.sheetbg{over
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,where,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const VER='30';
+const VER='31';
 const fb=initializeApp({apiKey:"AIzaSyCvsRkHuwfPiveZPJhQfFqlGarhPBuCV6U",authDomain:"squadfit-be33e.firebaseapp.com",projectId:"squadfit-be33e",storageBucket:"squadfit-be33e.firebasestorage.app",messagingSenderId:"426384775879",appId:"1:426384775879:web:f957111a648a51f8b9bce2"});
 const auth=getAuth(fb),db=getFirestore(fb);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -288,7 +288,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bi
 const QS=new URLSearchParams(location.search),SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 if(SQ0)LS.set('sq',SQ0);
 const ALUNO=true;
-const S={dm:[],dc:0,at:'home',acs:[],ci:0,dr:null,rest:null,user:null,prof:{},alunos:[],tab:'alunos',me:{},mem:[],sq:{},sid:'',tr:null,dirty:false,sheet:null,ready:false};
+const S={avsec:null,dm:[],dc:0,at:'home',acs:[],ci:0,dr:null,rest:null,user:null,prof:{},alunos:[],tab:'alunos',me:{},mem:[],sq:{},sid:'',tr:null,dirty:false,sheet:null,ready:false};
 let tt;const toast=(m,ms)=>{const e=$('#st');e.textContent=m;e.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>e.classList.add('hide'),ms||2200)};
 const ytid=u=>{const m=String(u||'').trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m?m[1]:''};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -327,7 +327,7 @@ function render0(){
  const body=S.at==='home'?vHome():S.at==='treino'?(S.tr?vTreino():S.done?dn+aluFoot():vAluno()):S.at==='des'?vDesAluno():S.at==='rank'?vRankAluno():S.at==='adm'?`<button class="ib" data-act="atab" data-v="home" aria-label="Voltar" style="margin-bottom:12px">${ic('back',18)}</button>`+vDes():vPerfil();
  A.innerHTML=hd+body+nav;renderSheet()}
 const nomeP=()=>S.me.nome||nomeCurto((S.user.displayName||S.user.email.split('@')[0]));
-const FXN=['Brasa','Gelo','Realeza','Escudo','Asas','Espinho','Lobo','Aurora','Névoa','Dragão 1','Dragão 2','Dragão 3','Herói 1','Herói 2','Princesa','Veloz 1','Veloz 2','Veloz 3','Esfera','Aura','Radar','Estrela','Flor','Bloco','Esmeralda','Anel','Corrida'];const avSrc=m=>m&&m.foto?m.foto:(m&&/^fx-([1-9]|1\d|2[0-7])$/.test(m.av||'')?m.av+'.png?v=30':'av-'+((elOf(m&&m.av)||EL[0]).k)+'.jpg');
+const AVSEC=[['Dragon Ball',[10,11,12,19,20,21,46,47,48]],['Super Mario',[13,14,15,22,23,24]],['Sonic',[16,17,18,25,26,27]],['Trono de Vidro',[1,2,3,4,5,6,7,8,9]],['Demon Slayer',[28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,49,50,51,52,53,54]]];const FXN=['Brasa', 'Gelo', 'Realeza', 'Escudo', 'Asas', 'Espinho', 'Lobo', 'Aurora', 'Névoa', 'Goku', 'Vegeta', 'Shenlong', 'Mario', 'Luigi', 'Peach', 'Sonic', 'Tails', 'Knuckles', 'Esfera do Dragão', 'Super Saiyajin', 'Radar', 'Estrela', 'Flor', 'Bloco', 'Esmeralda', 'Anel', 'Corrida', 'Giyu', 'Shinobu', 'Rengoku', 'Uzui', 'Mitsuri', 'Muichiro', 'Obanai', 'Sanemi', 'Gyomei', 'Kokushibo', 'Doma', 'Akaza', 'Hantengu', 'Gyokko', 'Gyutaro', 'Daki', 'Kaigaku', 'Nakime', 'Gohan', 'Piccolo', 'Trunks', 'Tanjiro', 'Nezuko', 'Zenitsu', 'Inosuke', 'Rengoku 2', 'Giyu 2'];const avSrc=m=>m&&m.foto?m.foto:(m&&/^fx-([1-9]|[1-4]\d|5[0-4])$/.test(m.av||'')?m.av+'.png?v=31':'av-'+((elOf(m&&m.av)||EL[0]).k)+'.jpg');
 const avH=(m,z=38)=>`<span class="avt" style="--ec:${(elOf(m&&m.av)||EL[0]).c};width:${z}px;height:${z}px"><b class="avi" style="font-size:${Math.round(z*.38)}px">${esc(ini((m&&m.nome)||'?'))}</b><img src="${esc(avSrc(m))}" alt="" onerror="this.remove()"></span>`;
 const sqLink=()=>{const p=location.pathname.replace(/index\.html$/,''),b=location.origin+p;return S.sq.slug&&p==='/'?b+S.sq.slug:b+'?s='+(S.sq.slug||S.sid)};
 const temTr=d=>!!d&&Object.values(d).some(x=>(x.ex||[]).length);
@@ -345,8 +345,9 @@ function vPerfil(){const m=S.me,adm=S.sq.adm===S.user.uid;
  return `<p class="k">Perfil</p><h1>Seu <em>perfil</em></h1>
  <div class="card"><div style="display:flex;gap:14px;align-items:center">${avH(m,72)}<div style="flex:1"><label class="fld" style="margin:0"><span>Seu nome</span><input class="in" data-bind="pnome" maxlength="24" value="${esc(m.nome||'')}"></label></div></div>
  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn o s" style="flex:1" data-act="foto">${ic('camera',16)} ${m.foto?'Trocar foto':'Foto da galeria'}</button>${m.foto?'<button class="btn o s" style="flex:none;width:auto" data-act="fotoRm">Remover</button>':''}</div><input type="file" id="pf" accept="image/*" hidden>
- <p class="hint" style="margin:14px 0 8px">Ou escolha um ícone fixo.</p><div class="avs" style="grid-template-columns:repeat(6,1fr)">${FXN.map((n,i)=>`<button class="av2 ${m.av==='fx-'+(i+1)?'on':''}" data-act="avPf" data-k="fx-${i+1}" aria-label="${n}"><img src="fx-${i+1}.png?v=30" alt=""></button>`).join('')}</div>
- <p class="hint" style="margin:14px 0 8px">Ícones da temporada (desafio).</p><div class="avs">${EL.map(e=>`<button class="av2 ${(m.av||'fogo')===e.k?'on':''}" data-act="avPf" data-k="${e.k}" style="--ec:${e.c}" aria-label="${e.n}"><img src="av-${e.k}.jpg" alt=""></button>`).join('')}</div></div>
+ <p class="hint" style="margin:14px 0 6px">Ou escolha um ícone.</p>
+ ${AVSEC.map(([t,ids])=>{const op=S.avsec===t;return `<div class="avsec ${op?'op':''}"><button class="avh" data-act="avsec" data-k="${t}" aria-expanded="${op}"><b>${t}</b><span class="cv">${ic('chd',18)}</span></button>${op?`<div class="avs" style="grid-template-columns:repeat(4,1fr);gap:10px">${ids.map(i=>`<button class="av2 ${m.av==='fx-'+i?'on':''}" data-act="avPf" data-k="fx-${i}" aria-label="${FXN[i-1]}"><img src="fx-${i}.png?v=31" alt=""></button>`).join('')}</div>`:''}</div>`}).join('')}
+ <div class="avsec ${S.avsec==='temp'?'op':''}"><button class="avh" data-act="avsec" data-k="temp" aria-expanded="${S.avsec==='temp'}"><b>Temporada (desafio)</b><span class="cv">${ic('chd',18)}</span></button>${S.avsec==='temp'?`<div class="avs">${EL.map(e=>`<button class="av2 ${(m.av||'fogo')===e.k?'on':''}" data-act="avPf" data-k="${e.k}" style="--ec:${e.c}" aria-label="${e.n}"><img src="av-${e.k}.jpg" alt=""></button>`).join('')}</div>`:''}</div></div>
  ${adm?`<button class="btn o" data-act="atab" data-v="adm" style="margin-top:6px">${ic('gamepad',16)} Gerenciar desafios</button>`:''}
  <button class="btn o" data-act="hist" style="margin-top:6px">Meu histórico de treinos</button>
  <button class="btn o" data-act="abrirAp" style="margin-top:8px">Aparência do app</button>
@@ -704,7 +705,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='verTreinoDe'){const k=S.acs.findIndex(x=>x.pid===(b.dataset.u===S.user.uid?'self':b.dataset.u));if(k<0)toast('Esse amigo ainda não montou o treino');else{S.ci=k;S.cur=null;S.done=null;S.tr=null;S.at='treino';render()}}
  else if(a==='foto'){const f=$('#pf');if(f)f.click()}
  else if(a==='fotoRm'){S.me.foto='';await syncPerfil();render()}
- else if(a==='avPf'){S.me.av=b.dataset.k;S.me.foto='';await syncPerfil();render()}
+ else if(a==='avsec'){S.avsec=S.avsec===b.dataset.k?null:b.dataset.k;render()}else if(a==='avPf'){S.me.av=b.dataset.k;S.me.foto='';await syncPerfil();render()}
  else if(a==='copySq'){try{await navigator.clipboard.writeText(sqLink());toast('Link copiado')}catch(_){toast('Copie o link na tela')}}
  else if(a==='shareSq'){const u=sqLink(),t='Entre no meu squad no SquadFit: '+u;if(navigator.share)navigator.share({title:'SquadFit',text:'Entre no meu squad:',url:u}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
  else if(a==='saveSlugS'){const n=await salvaSlug('s',S.sid,($('#slq')||{}).value,S.sq.slug);if(n){try{await setDoc(doc(db,'squads',S.sid),{slug:n},{merge:true});S.sq.slug=n;toast('Link salvo');render()}catch(e){toast('Erro: '+(e.code||e.message))}}}
