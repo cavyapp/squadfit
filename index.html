@@ -273,7 +273,7 @@ body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}.sheetbg{over
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,where,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const VER='29';
+const VER='30';
 const fb=initializeApp({apiKey:"AIzaSyCvsRkHuwfPiveZPJhQfFqlGarhPBuCV6U",authDomain:"squadfit-be33e.firebaseapp.com",projectId:"squadfit-be33e",storageBucket:"squadfit-be33e.firebasestorage.app",messagingSenderId:"426384775879",appId:"1:426384775879:web:f957111a648a51f8b9bce2"});
 const auth=getAuth(fb),db=getFirestore(fb);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -327,7 +327,7 @@ function render0(){
  const body=S.at==='home'?vHome():S.at==='treino'?(S.tr?vTreino():S.done?dn+aluFoot():vAluno()):S.at==='des'?vDesAluno():S.at==='rank'?vRankAluno():S.at==='adm'?`<button class="ib" data-act="atab" data-v="home" aria-label="Voltar" style="margin-bottom:12px">${ic('back',18)}</button>`+vDes():vPerfil();
  A.innerHTML=hd+body+nav;renderSheet()}
 const nomeP=()=>S.me.nome||nomeCurto((S.user.displayName||S.user.email.split('@')[0]));
-const FXN=['Brasa','Gelo','Realeza','Escudo','Asas','Espinho','Lobo','Aurora','Névoa','Dragão 1','Dragão 2','Dragão 3','Herói 1','Herói 2','Princesa','Veloz 1','Veloz 2','Veloz 3','Esfera','Aura','Radar','Estrela','Flor','Bloco','Esmeralda','Anel','Corrida'];const avSrc=m=>m&&m.foto?m.foto:(m&&/^fx-([1-9]|1\d|2[0-7])$/.test(m.av||'')?m.av+'.png':'av-'+((elOf(m&&m.av)||EL[0]).k)+'.jpg');
+const FXN=['Brasa','Gelo','Realeza','Escudo','Asas','Espinho','Lobo','Aurora','Névoa','Dragão 1','Dragão 2','Dragão 3','Herói 1','Herói 2','Princesa','Veloz 1','Veloz 2','Veloz 3','Esfera','Aura','Radar','Estrela','Flor','Bloco','Esmeralda','Anel','Corrida'];const avSrc=m=>m&&m.foto?m.foto:(m&&/^fx-([1-9]|1\d|2[0-7])$/.test(m.av||'')?m.av+'.png?v=30':'av-'+((elOf(m&&m.av)||EL[0]).k)+'.jpg');
 const avH=(m,z=38)=>`<span class="avt" style="--ec:${(elOf(m&&m.av)||EL[0]).c};width:${z}px;height:${z}px"><b class="avi" style="font-size:${Math.round(z*.38)}px">${esc(ini((m&&m.nome)||'?'))}</b><img src="${esc(avSrc(m))}" alt="" onerror="this.remove()"></span>`;
 const sqLink=()=>{const p=location.pathname.replace(/index\.html$/,''),b=location.origin+p;return S.sq.slug&&p==='/'?b+S.sq.slug:b+'?s='+(S.sq.slug||S.sid)};
 const temTr=d=>!!d&&Object.values(d).some(x=>(x.ex||[]).length);
@@ -345,7 +345,7 @@ function vPerfil(){const m=S.me,adm=S.sq.adm===S.user.uid;
  return `<p class="k">Perfil</p><h1>Seu <em>perfil</em></h1>
  <div class="card"><div style="display:flex;gap:14px;align-items:center">${avH(m,72)}<div style="flex:1"><label class="fld" style="margin:0"><span>Seu nome</span><input class="in" data-bind="pnome" maxlength="24" value="${esc(m.nome||'')}"></label></div></div>
  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn o s" style="flex:1" data-act="foto">${ic('camera',16)} ${m.foto?'Trocar foto':'Foto da galeria'}</button>${m.foto?'<button class="btn o s" style="flex:none;width:auto" data-act="fotoRm">Remover</button>':''}</div><input type="file" id="pf" accept="image/*" hidden>
- <p class="hint" style="margin:14px 0 8px">Ou escolha um ícone fixo.</p><div class="avs" style="grid-template-columns:repeat(6,1fr)">${FXN.map((n,i)=>`<button class="av2 ${m.av==='fx-'+(i+1)?'on':''}" data-act="avPf" data-k="fx-${i+1}" aria-label="${n}"><img src="fx-${i+1}.png" alt=""></button>`).join('')}</div>
+ <p class="hint" style="margin:14px 0 8px">Ou escolha um ícone fixo.</p><div class="avs" style="grid-template-columns:repeat(6,1fr)">${FXN.map((n,i)=>`<button class="av2 ${m.av==='fx-'+(i+1)?'on':''}" data-act="avPf" data-k="fx-${i+1}" aria-label="${n}"><img src="fx-${i+1}.png?v=30" alt=""></button>`).join('')}</div>
  <p class="hint" style="margin:14px 0 8px">Ícones da temporada (desafio).</p><div class="avs">${EL.map(e=>`<button class="av2 ${(m.av||'fogo')===e.k?'on':''}" data-act="avPf" data-k="${e.k}" style="--ec:${e.c}" aria-label="${e.n}"><img src="av-${e.k}.jpg" alt=""></button>`).join('')}</div></div>
  ${adm?`<button class="btn o" data-act="atab" data-v="adm" style="margin-top:6px">${ic('gamepad',16)} Gerenciar desafios</button>`:''}
  <button class="btn o" data-act="hist" style="margin-top:6px">Meu histórico de treinos</button>
