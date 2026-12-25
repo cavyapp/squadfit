@@ -272,7 +272,7 @@ body.lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}.sheetbg{over
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,where,getDocs} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const VER='17';
+const VER='18';
 const fb=initializeApp({apiKey:"AIzaSyCvsRkHuwfPiveZPJhQfFqlGarhPBuCV6U",authDomain:"squadfit-be33e.firebaseapp.com",projectId:"squadfit-be33e",storageBucket:"squadfit-be33e.firebasestorage.app",messagingSenderId:"426384775879",appId:"1:426384775879:web:f957111a648a51f8b9bce2"});
 const auth=getAuth(fb),db=getFirestore(fb);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
